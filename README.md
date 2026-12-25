@@ -9,11 +9,15 @@ picks up `default.json` here by itself (`local>anlindstrom/renovate-config`), so
 ```
 
 What it does: checks weekly (Monday, Stockholm time), waits 14 days after a release, groups minor and patch
-updates into one PR per repository, opens majors one by one, and never automerges. Security fixes come at
-once. The overseer reviews Renovate's PRs and lands them with `land-branch` (merge commit, then deploy);
-automerge waits for a post-deploy watch with rollback.
+updates into one PR per repository, opens majors one by one, and never automerges. A minor or patch
+version of the `node` image comes after 3 days, on any day, where the Dockerfile names a full version
+(`node:24.24.0-alpine`; a tag such as `node:24-alpine` gets no such PR).
+
+Security fixes come at once, for direct dependencies from npm, Go and the other registries that
+[osv.dev](https://osv.dev) knows: Renovate asks it by itself. GitHub Actions and indirect dependencies are covered
+only where the repository has GitHub's Dependabot alerts on (Settings, Advanced Security). Swift packages are not
+covered either way: Renovate reads no alerts for them, so their fixes wait like any other update.
 
 The Renovate GitHub app must have access to this repository, or the preset cannot be read.
 
-This is a copy of `anders-lindstrom/renovate-config`, for the repositories in this organisation: Renovate's
-installation here cannot read the private preset on the personal account. Change both together.
+This repository is a copy of a preset kept elsewhere. Change both together.
